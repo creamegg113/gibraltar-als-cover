@@ -667,8 +667,9 @@ function renderAdminPastFixtures() {
 
     const attendance = document.createElement('p');
     attendance.textContent =
-      `Attendance: ${match.attended === true ? 'Attended' :
-        match.attended === false ? 'Not attended' : 'Not recorded'}`;
+  `Attendance: ${match.status === 'cancelled' ? 'Cancelled' :
+    match.attended === true ? 'Attended' :
+    match.attended === false ? 'Not attended' : 'Not recorded'}`;
 
     card.append(heading, details, assigned, attendance);
     if (match.status === 'cancelled') {
