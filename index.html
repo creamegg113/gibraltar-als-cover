@@ -671,6 +671,14 @@ function renderAdminPastFixtures() {
         match.attended === false ? 'Not attended' : 'Not recorded'}`;
 
     card.append(heading, details, assigned, attendance);
+    if (match.status === 'cancelled') {
+  const cancelled = document.createElement('p');
+  cancelled.textContent = 'CANCELLED';
+  cancelled.style.color = '#dc2626';
+  cancelled.style.fontWeight = 'bold';
+  card.style.borderLeft = '4px solid #dc2626';
+  card.appendChild(cancelled);
+}
 
 if (match.status === 'scheduled' && match.assigned_staff_id) {
   const label = document.createElement('label');
