@@ -603,6 +603,7 @@ const active = state.matches.filter(m => m.status === 'scheduled' && m.match_dat
 $('metrics').innerHTML=`<div class="card"><div class="metric">${active.length}</div><div class="muted">Scheduled matches</div></div><div class="card"><div class="metric green">${covered}</div><div class="muted">Covered</div></div><div class="card"><div class="metric red">${open}</div><div class="muted">Need ALS cover</div></div>`;
 $('alert').textContent=open?`⚠ ${open} match${open===1?'':'es'} currently need ALS cover.`:'✓ All scheduled matches have ALS cover.';
 const filter=$('filter').value;const selectedMonth=$('fixtureMonth').value;const list=state.matches.filter(m=>
+    m.match_date >= today &&
   m.match_date.startsWith(selectedMonth) &&
   (m.is_released === true || m.assigned_staff_id != null)
 ).filter(m=>filter==='all'||filter==='cancelled'&&m.status==='cancelled'||filter==='covered'&&m.status==='scheduled'&&m.assigned_staff_id||filter==='uncovered'&&m.status==='scheduled'&&!m.assigned_staff_id);
@@ -670,6 +671,23 @@ function renderAdminPastFixtures() {
         match.attended === false ? 'Not attended' : 'Not recorded'}`;
 
     card.append(heading, details, assigned, attendance);
+
+if (match.status === 'scheduled' && match.assigned_staff_id) {
+  const label = document.createElement('label');
+  const checkbox = document.createElement('input');
+
+  checkbox.type = 'checkbox';
+  checkbox.checked = match.attended === true;
+
+  checkbox.addEventListener('change', () => {
+    run(() => updateFixture(match.id, {
+      attended: checkbox.checked
+    }));
+  });
+
+  label.append(checkbox, ' Attendance verified');
+  card.appendChild(label);
+}
     container.appendChild(card);
   });
 }
